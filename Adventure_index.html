@@ -169,40 +169,44 @@ body{background-color:#0d1f2d;background-image:radial-gradient(ellipse at 20% 30
 </div></div>
 
 <script>
-const VOYAGE_TYPE = 'Adventure';
+const VOYAGE_TYPE = 'Patrol';
 const ROLES = ['Helm','MC','Flex','Carpenter','LWP','REP','Field Surgeon'];
 let crewCount = 0;
-const CREW_SHIPS = ['USS Phantom','USS Horus','USS Pondie','USS Eclipse'];
-const RANKS = ['Seaman Recruit','Seaman Apprentice','Seaman','Petty Officer 3rd Class','Petty Officer 2nd Class','Petty Officer 1st Class','Chief Petty Officer','Senior Chief Petty Officer','Master Chief Petty Officer','Midshipman','Ensign','Lieutenant Junior Grade','Lieutenant','Lieutenant Commander','Commander','Captain','Commodore','Rear Admiral','Vice Admiral','Admiral'];
+const CREW_SHIPS = ['USS Pondie','USS Gletsjer','USS Titan','USS Illustrious','USS Gullinbursti','USS Serenity','USS Solstice','USS Adun','USS Nightingale','USS Eos','USS Genesis','USS Venom'];
+const RANKS = ['Seaman','Able Seaman','Junior Petty Officer','Petty Officer','Chief Petty Officer','Senior Chief Petty Officer','Master Chief Petty Officer','Midshipman','Lieutenant','Lieutenant Commander','Commander','Captain','Commodore','Rear Admiral','Vice Admiral','AOTN'];
 // ─── WHAT THE LOG SAYS: change the text on the RIGHT side ───
 const SHIP_LOG_TEXT = {
-  'USS Horus': ':USSHorus:',
-  'USS Selene': ':USSSelene:',
   'USS Pondie': ':USSPondie:',
-  'USS Eclipse': ':USSEclipse:',
-  'USS Phantom': ':USSPhantom:',
+  'USS Gletsjer': ':Gletsjer:',
+  'USS Titan': ':Titan:',
+  'USS Illustrious': ':lusty:',
+  'USS Gullinbursti': ':Gullinbursti:',
+  'USS Serenity': ':Serenity:',
+  'USS Solstice': ':Solstice:',
+  'USS Adun': ':Adun:',
+  'USS Nightingale': ':nightingale:',
+  'USS Eos': ':Eos:',
+  'USS Genesis': ':Genesis:',
+  'USS Venom': ':Venom:',
+
 };
 const RANK_LOG_TEXT = {
-  'Seaman Recruit': '[SR]',
-  'Seaman Apprentice': '[SA]',
-  'Seaman': '[SN]',
-  'Petty Officer 3rd Class': '[PO3]',
-  'Petty Officer 2nd Class': '[PO2]',
-  'Petty Officer 1st Class': '[PO1]',
-  'Chief Petty Officer': '[CPO]',
-  'Senior Chief Petty Officer': '[SCPO]',
+  'Seaman': ':E2:',
+  'Able Seaman': ':E3:',
+  'Junior Petty Officer': ':E4:',
+  'Petty Officer': ':E6:',
+  'Chief Petty Officer': ':E7:',
+  'Senior Chief Petty Officer': ':E8:',
   'Master Chief Petty Officer': '[MCPO]',
-  'Midshipman': '[MIDN]',
-  'Ensign': '[ENS]',
-  'Lieutenant Junior Grade': '[LTJG]',
-  'Lieutenant': '[LT]',
-  'Lieutenant Commander': '[LCDR]',
-  'Commander': '[CDR]',
-  'Captain': '[CAPT]',
-  'Commodore': '[CDRE]',
-  'Rear Admiral': '[RADM]',
-  'Vice Admiral': '[VADM]',
-  'Admiral': '[ADM]',
+  'Midshipman': ':O1:',
+  'Lieutenant': ':O3:',
+  'Lieutenant Commander': ':O4:',
+  'Commander': ':O5:',
+  'Captain': ':O6:',
+  'Commodore': ':O7:',
+  'Rear Admiral': ':O8:',
+  'Vice Admiral': ':O9:',
+  'AOTN': ':O10:',
 };
 const crewSelect = (cls, label, list) => `<td><select class="${cls}" aria-label="${label}" onchange="onAnyChange()"><option value="">— ${label} —</option>${list.map(o => `<option>${o}</option>`).join('')}</select></td>`;
 
